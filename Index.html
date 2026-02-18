@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlas da Sustentabilidade Clínica</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #0f2027, #0a0f1c 60%, #05070d);
+    color: #e6f1ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(white 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+.container {
+    width: 95%;
+    max-width: 520px;
+    background: rgba(20, 25, 40, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 32px;
+    border-radius: 18px;
+    box-shadow: 0 0 40px rgba(0, 140, 255, 0.15);
+}
+
+.titulo-principal {
+    text-align: center;
+    font-weight: 300;
+    letter-spacing: 2px;
+    font-size: 20px;
+}
+
+.subtitulo {
+    text-align: center;
+    font-size: 13px;
+    opacity: 0.6;
+    margin-bottom: 28px;
+}
+
+label {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    border: none;
+    background: #0f1626;
+    color: #e6f1ff;
+    font-size: 15px;
+}
+
+.resultado {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #0d1424, #101b33);
+    box-shadow: inset 0 0 20px rgba(0, 140, 255, 0.1);
+}
+
+.resultado p {
+    margin: 6px 0;
+}
+
+.valor-destaque {
+    font-size: 22px;
+    color: #66d9ff;
+    font-weight: 500;
+}
+
+.frase {
+    margin-top: 20px;
+    font-size: 13px;
+    opacity: 0.7;
+    font-style: italic;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="titulo-principal">ATLAS DA SUSTENTABILIDADE CLÍNICA</div>
+<div class="subtitulo">Um mapa para organizar sua capacidade financeira com clareza e consciência.</div>
+
+<label>Valor por sessão (R$)</label>
+<input type="number" id="valor" value="100">
+
+<label>Horas de atendimento por dia</label>
+<select id="horas">
+<option value="4">4h</option>
+<option value="6">6h</option>
+<option value="8">8h</option>
+</select>
+
+<label>Dias de atendimento por semana</label>
+<select id="dias">
+<option value="4">4 dias</option>
+<option value="5">5 dias</option>
+</select>
+
+<div class="resultado">
+<p>Sessões por mês</p>
+<p class="valor-destaque" id="sessoesMes">0</p>
+
+<p>Receita mensal estimada</p>
+<p class="valor-destaque">R$ <span id="receita">0</span></p>
+
+<p>Receita por hora</p>
+<p class="valor-destaque">R$ <span id="hora">0</span></p>
+</div>
+
+<p class="frase">
+Expansão exige estratégia. Estratégia exige consciência.
+</p>
+
+</div>
+
+<script>
+function calcular() {
+    let valor = parseFloat(document.getElementById("valor").value);
+    let horas = parseInt(document.getElementById("horas").value);
+    let dias = parseInt(document.getElementById("dias").value);
+
+    let sessoesMes = horas * dias * 4;
+    let receita = sessoesMes * valor;
+
+    document.getElementById("sessoesMes").innerText = sessoesMes;
+    document.getElementById("receita").innerText = receita.toLocaleString("pt-BR");
+    document.getElementById("hora").innerText = valor.toLocaleString("pt-BR");
+}
+
+document.querySelectorAll("input, select").forEach(el => {
+    el.addEventListener("input", calcular);
+});
+
+calcular();
+</script>
+
+</body>
+</html>
